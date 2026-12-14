@@ -1,0 +1,623 @@
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050b14;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    width: 100%;
+    height: 70px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 3%;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.85),
+        transparent
+    );
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    padding: 13px;
+    border-radius: 8px;
+
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav .active {
+    background: #414750;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.profile {
+    background: #476078;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+.nav-right button {
+    background: #168de2;
+    color: white;
+
+    border: none;
+    padding: 17px 22px;
+
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-right button:hover {
+    background: #0873c0;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    height: 700px;
+    width: 100%;
+
+    background:
+        linear-gradient(
+            to right,
+            #050b14 0%,
+            rgba(5,11,20,0.9) 25%,
+            rgba(5,11,20,0.4) 55%,
+            transparent 85%
+        ),
+
+        linear-gradient(
+            to top,
+            #050b14,
+            transparent 40%
+        ),
+
+        url("https://images.unsplash.com/photo-1485846234645-a62644f84728");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+}
+
+.hero-content {
+    margin-left: 3.2%;
+    margin-top: 80px;
+
+    max-width: 500px;
+}
+
+.studio {
+    color: #54aaff;
+
+    letter-spacing: 3px;
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    line-height: 0.95;
+
+    font-weight: 900;
+    text-shadow: 2px 3px 10px black;
+}
+
+.ranking {
+    color: #36e6a0;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.5;
+
+    color: #d0d7df;
+
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.watch {
+    background: rgba(255,255,255,0.15);
+    color: white;
+
+    border: 2px solid #777;
+    border-radius: 9px;
+
+    padding: 12px 20px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.watch small {
+    display: block;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.circle {
+    height: 60px;
+    width: 60px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: #454a52;
+    color: white;
+
+    font-size: 35px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.circle:hover {
+    background: #737983;
+    transform: scale(1.1);
+}
+
+.free {
+    margin-top: 20px;
+
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.rating {
+    position: absolute;
+    right: 3%;
+    bottom: 90px;
+
+    background: #454a52;
+
+    padding: 6px 12px;
+    border-radius: 5px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   MOVIE SECTIONS
+========================= */
+
+.movie-section {
+    padding: 25px 3.2%;
+    margin-top: 10px;
+}
+
+.movie-section h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.movie-section h2 a {
+    color: white;
+    text-decoration: none;
+
+    font-size: 18px;
+    margin-left: 25px;
+}
+
+.movie-section h2 a:hover {
+    color: #168de2;
+}
+
+
+/* =========================
+   MOVIE CARDS
+========================= */
+
+.movie-container {
+    display: flex;
+    gap: 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 5px 3px 18px;
+
+    scroll-behavior: smooth;
+}
+
+.movie-container::-webkit-scrollbar {
+    height: 7px;
+}
+
+.movie-container::-webkit-scrollbar-thumb {
+    background: #394454;
+    border-radius: 10px;
+}
+
+.movie-container::-webkit-scrollbar-track {
+    background: #101722;
+}
+
+.movie {
+    min-width: 250px;
+    height: 155px;
+
+    border-radius: 10px;
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    position: relative;
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.movie::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.95),
+        transparent
+    );
+}
+
+.movie:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+.movie h3,
+.movie p,
+.movie span {
+    position: relative;
+    z-index: 1;
+}
+
+.movie h3 {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.movie p {
+    font-size: 12px;
+    margin-top: 7px;
+    color: #ddd;
+}
+
+.movie span {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    background: #168de2;
+
+    padding: 5px 8px;
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   MOVIE PHOTOS
+========================= */
+
+.movie1 {
+    background-image: url("https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c");
+}
+
+.movie2 {
+    background-image: url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba");
+}
+
+.movie3 {
+    background-image: url("https://images.unsplash.com/photo-1440404653325-ab127d49abc1");
+}
+
+.movie4 {
+    background-image: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23");
+}
+
+.movie5 {
+    background-image: url("https://images.unsplash.com/photo-1478720568477-152d9b164e26");
+}
+
+.movie6 {
+    background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+}
+
+.movie7 {
+    background-image: url("https://images.unsplash.com/photo-1518837695005-2083093ee35b");
+}
+
+.movie8 {
+    background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7");
+}
+
+.movie9 {
+    background-image: url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8");
+}
+
+.movie10 {
+    background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b");
+}
+
+.movie11 {
+    background-image: url("https://images.unsplash.com/photo-1519608487953-e999c86e7455");
+}
+
+.movie12 {
+    background-image: url("https://images.unsplash.com/photo-1521412644187-c49fa049e84d");
+}
+
+.movie13 {
+    background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e");
+}
+
+.movie14 {
+    background-image: url("https://images.unsplash.com/photo-1523580494863-6f3031224c94");
+}
+
+.movie15 {
+    background-image: url("https://images.unsplash.com/photo-1518837695005-2083093ee35b");
+}
+
+.movie16 {
+    background-image: url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac");
+}
+
+.movie17 {
+    background-image: url("https://images.unsplash.com/photo-1527529482837-4698179dc6ce");
+}
+
+.movie18 {
+    background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7");
+}
+
+.movie19 {
+    background-image: url("https://images.unsplash.com/photo-1506157786151-b8491531f063");
+}
+
+.movie20 {
+    background-image: url("https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3");
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 55px 20px 30px;
+
+    color: #8b99a9;
+}
+
+footer h2 {
+    color: #168de2;
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 10px;
+    font-size: 14px;
+}
+
+.copyright {
+    color: #657386;
+    font-size: 12px;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        gap: 10px;
+    }
+
+    nav {
+        gap: 2px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 760px) {
+
+    .navbar {
+        height: auto;
+
+        background: #07101c;
+
+        flex-wrap: wrap;
+        padding: 12px 4%;
+    }
+
+    nav {
+        width: 100%;
+        overflow-x: auto;
+        order: 3;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .nav-right {
+        margin-left: auto;
+        font-size: 14px;
+    }
+
+    .nav-right button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .hero {
+        height: 650px;
+        background-position: center;
+    }
+
+    .hero-content {
+        margin-left: 5%;
+        margin-top: 180px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .movie {
+        min-width: 220px;
+        height: 140px;
+    }
+
+    .movie-section {
+        padding: 20px 5%;
+    }
+
+    .movie-section h2 {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 420px) {
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .circle {
+        width: 48px;
+        height: 48px;
+    }
+
+    .watch {
+        font-size: 14px;
+    }
+
+    .movie {
+        min-width: 200px;
+    }
+
+}
